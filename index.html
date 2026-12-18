@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FoodRush - Modern online food ordering system">
+  <title>FoodRush | Online Food Ordering</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="brand">
+      <span class="brand-mark">F</span>
+      <span>Food<span>Rush</span></span>
+    </div>
+
+    <div class="location-box" id="locationBtn">
+      <span>📍</span>
+      <div>
+        <small>Deliver to</small>
+        <strong>Kolkata, India ▾</strong>
+      </div>
+    </div>
+
+    <div class="nav-search">
+      <span>⌕</span>
+      <input id="searchInput" type="search" placeholder="Search for dishes, restaurants or cuisines...">
+      <button id="clearSearch" title="Clear">×</button>
+    </div>
+
+    <nav class="nav-actions">
+      <button class="nav-btn" id="themeBtn">☾</button>
+      <button class="nav-btn" id="ordersBtn">Orders</button>
+      <button class="cart-btn" id="cartBtn">🛒 <span>Cart</span><b id="cartCount">0</b></button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <div class="pill">⚡ FAST DELIVERY • FRESH FOOD</div>
+        <h1>Good food.<br><em>Good mood.</em></h1>
+        <p>Discover the best restaurants and delicious meals around you.</p>
+        <div class="hero-search">
+          <span>🔎</span>
+          <input id="heroSearch" placeholder="Search biryani, pizza, burger...">
+          <button id="heroSearchBtn">Search</button>
+        </div>
+        <div class="hero-stats">
+          <div><b>1,200+</b><span>Restaurants</span></div>
+          <div><b>30 min</b><span>Average delivery</span></div>
+          <div><b>4.8★</b><span>Customer rating</span></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="floating-card card-one">🔥 <b>50% OFF</b><small>on selected meals</small></div>
+        <div class="food-orbit">
+          <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=900&q=85" alt="Pizza">
+        </div>
+        <div class="floating-card card-two">⭐ <b>4.9 Rated</b><small>Top restaurants</small></div>
+      </div>
+    </section>
+
+    <section class="container category-section">
+      <div class="section-heading">
+        <div><span class="eyebrow">WHAT ARE YOU CRAVING?</span><h2>Explore by category</h2></div>
+        <div class="scroll-controls">
+          <button class="round-btn" id="catPrev">‹</button>
+          <button class="round-btn" id="catNext">›</button>
+        </div>
+      </div>
+      <div class="category-row" id="categoryRow"></div>
+    </section>
+
+    <section class="container">
+      <div class="promo-grid">
+        <article class="promo-card promo-orange">
+          <div><span>LIMITED TIME</span><h3>Flat 50% OFF</h3><p>On your first FoodRush order</p><button class="promo-btn" data-coupon="FIRST50">Use FIRST50</button></div>
+          <div class="promo-icon">🍕</div>
+        </article>
+        <article class="promo-card promo-dark">
+          <div><span>FOODRUSH PLUS</span><h3>Free delivery</h3><p>On orders above ₹299</p><button class="promo-btn" data-coupon="FREEDEL">Apply offer</button></div>
+          <div class="promo-icon">🛵</div>
+        </article>
+        <article class="promo-card promo-green">
+          <div><span>WEEKEND SPECIAL</span><h3>Extra ₹100 OFF</h3><p>Use code WEEKEND</p><button class="promo-btn" data-coupon="WEEKEND">Get deal</button></div>
+          <div class="promo-icon">🎁</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="container restaurant-section" id="restaurants">
+      <div class="section-heading">
+        <div><span class="eyebrow">DISCOVER NEARBY</span><h2>Top restaurants for you</h2></div>
+        <button class="filter-mobile" id="filterMobile">☷ Filters</button>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-group">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="veg">🟢 Pure Veg</button>
+          <button class="filter-btn" data-filter="rating">⭐ 4.5+</button>
+          <button class="filter-btn" data-filter="fast">⚡ Under 30 min</button>
+          <button class="filter-btn" data-filter="offers">🏷 Offers</button>
+        </div>
+        <select id="sortSelect">
+          <option value="recommended">Sort: Recommended</option>
+          <option value="rating">Rating: High to Low</option>
+          <option value="delivery">Delivery: Fastest</option>
+          <option value="priceLow">Price: Low to High</option>
+        </select>
+      </div>
+
+      <div class="restaurant-grid" id="restaurantGrid"></div>
+      <div class="empty-state" id="emptyState" hidden>
+        <div>🍽️</div><h3>No matching restaurants</h3><p>Try another search or remove some filters.</p>
+      </div>
+    </section>
+
+    <section class="container how-section">
+      <div class="section-heading"><div><span class="eyebrow">HOW IT WORKS</span><h2>Order in 3 easy steps</h2></div></div>
+      <div class="steps">
+        <div class="step"><span>01</span><div>📍</div><h3>Choose location</h3><p>Set your delivery location and discover restaurants nearby.</p></div>
+        <div class="step"><span>02</span><div>🍔</div><h3>Pick your food</h3><p>Browse menus, customize items and add them to your cart.</p></div>
+        <div class="step"><span>03</span><div>🛵</div><h3>Get it delivered</h3><p>Checkout and track your order until it reaches your door.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div><div class="brand"><span class="brand-mark">F</span><span>Food<span>Rush</span></span></div><p>Made for food lovers. Built as a BCA web project.</p></div>
+      <div><h4>FoodRush</h4><a>About</a><a>Careers</a><a>Partner with us</a></div>
+      <div><h4>Support</h4><a>Help Center</a><a>Terms</a><a>Privacy</a></div>
+      <div><h4>Download App</h4><div class="app-buttons"><button>▶ Google Play</button><button> App Store</button></div></div>
+    </div>
+    <div class="copyright">© 2026 FoodRush. Demo project for educational use.</div>
+  </footer>
+
+  <!-- Restaurant Modal -->
+  <div class="modal" id="restaurantModal">
+    <div class="modal-card restaurant-modal-card">
+      <button class="close-modal" data-close="restaurantModal">×</button>
+      <div id="restaurantDetails"></div>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="drawer-head"><div><small>YOUR ORDER</small><h2>Shopping Cart</h2></div><button id="closeCart">×</button></div>
+    <div class="cart-body" id="cartItems"></div>
+    <div class="cart-footer" id="cartFooter"></div>
+  </aside>
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Checkout Modal -->
+  <div class="modal" id="checkoutModal">
+    <div class="modal-card checkout-card">
+      <button class="close-modal" data-close="checkoutModal">×</button>
+      <div id="checkoutContent"></div>
+    </div>
+  </div>
+
+  <!-- Orders Modal -->
+  <div class="modal" id="ordersModal">
+    <div class="modal-card">
+      <button class="close-modal" data-close="ordersModal">×</button>
+      <div id="ordersContent"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
