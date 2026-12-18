@@ -1,4 +1,4 @@
-# My College Project
+#Online food delivery app
 
 This is our college project.
 
@@ -9,4 +9,5 @@ This is our college project.
 
 ## Contributors
 - Arpita
-- Your Friend
+- Gunjan
+- Koyel
